@@ -1,45 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head><title>Courses</title></head>
-<body>
-<h1>Courses</h1>
+<x-layouts.app title="Courses">
+    <h1>Courses</h1>
+    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
 
-@if(session('success'))
-    <p style="color: green;">{{ session('success') }}</p>
-@endif
-
-<a href="/courses/create">Create Course</a>
-
-<table border="1" cellpadding="10" style="margin-top:10px">
-    <thead>
-        <tr>
-            <th>ID</th><th>Name</th><th>Duration</th><th>Fee</th>
-            <th>Difficulty</th><th>Active</th><th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse($courses as $course)
+    <table>
+        <thead>
             <tr>
-                <td>{{ $course->id }}</td>
-                <td>{{ $course->name }}</td>
-                <td>{{ $course->duration }} weeks</td>
-                <td>{{ $course->fee }}</td>
-                <td>{{ $course->difficulty }}</td>
-                <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="/courses/{{ $course->id }}">View</a> |
-                    <a href="/courses/{{ $course->id }}/edit">Edit</a> |
-                    <form action="/courses/{{ $course->id }}" method="POST" style="display:inline" onsubmit="return confirm('Delete this course?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Delete</button>
-                    </form>
-                </td>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Duration</th>
+                <th>Fee</th>
+                <th>Difficulty</th>
+                <th>Active</th>
+                <th>Actions</th>
             </tr>
-        @empty
-            <tr><td colspan="7">No courses yet.</td></tr>
-        @endforelse
-    </tbody>
-</table>
-</body>
-</html>
+        </thead>
+        <tbody>
+            @forelse($courses as $course)
+                <tr>
+                    <td>{{ $course->id }}</td>
+                    <td>{{ $course->name }}</td>
+                    <td>{{ $course->duration }} weeks</td>
+                    <td>{{ number_format($course->fee, 2) }}</td>
+                    <td>{{ $course->difficulty }}</td>
+                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                    <td>
+                        <a href="{{ route('courses.show', $course) }}" class="btn btn-pink">View</a>
+                        <a href="{{ route('courses.edit', $course) }}" class="btn btn-pink">Edit</a>
+                        <x-delete-form :action="route('courses.destroy', $course)" />
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">No courses found.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</x-layouts.app>

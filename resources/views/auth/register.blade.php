@@ -9,7 +9,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" novalidate>
         @csrf
         <x-form-input name="name" label="Name" />
         <x-form-input name="email" label="Email" type="email" />

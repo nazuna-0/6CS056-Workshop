@@ -80,6 +80,11 @@ h1 {
 .btn:hover {
     background: #28aba2;
 }
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 .btn-pink {
     background: #ff5c8a;
     color: #ffffff;
@@ -151,6 +156,8 @@ a:hover {
 
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="search"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,

@@ -15,24 +15,24 @@ class CourseController extends Controller
             ? Course::latest()->get()
             : $request->user()->courses()->latest()->get();
 
-        return view('course.list', ['courses' => $courses]);
+        return view('course.list', [
+            'courses' => $courses,
+        ]);
     }
 
     public function search(Request $request)
     {
-        $search = $request->query('search', '');
+        $search = trim((string) $request->query('search', ''));
 
         $query = $request->user()->role === 'admin'
             ? Course::query()
             : $request->user()->courses();
 
-        if (!empty($search)) {
+        if ($search !== '') {
             $query->where('name', 'like', '%' . $search . '%');
         }
 
-        $courses = $query->latest()->get();
-
-        return response()->json($courses);
+        return response()->json($query->latest()->get());
     }
 
     public function create()
@@ -43,8 +43,6 @@ class CourseController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules());
-
-        // user_id comes from the relationship, never the request
         $course = $request->user()->courses()->create($validated);
 
         return redirect()
@@ -55,12 +53,14 @@ class CourseController extends Controller
     public function show(Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         return view('course.detail', ['course' => $course]);
     }
 
     public function edit(Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         return view('course.edit', ['course' => $course]);
     }
 
